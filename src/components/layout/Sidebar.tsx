@@ -20,6 +20,7 @@ import {
   ChevronRight,
   Receipt,
   Bot,
+  X,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Badge } from '@/components/ui/badge'
@@ -30,6 +31,7 @@ import { inventoryApi } from '@/api/inventory.api'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { useIsMobile } from '@/hooks/useIsMobile'
 
 const navItems = [
   { path: '/app/dashboard', icon: LayoutDashboard, ns: 'dashboard' as const },
@@ -53,6 +55,7 @@ export function Sidebar() {
   const { sidebarOpen, toggleSidebar } = useUIStore()
   const { user, logout } = useAuthStore()
   const navigate = useNavigate()
+  const isMobile = useIsMobile()
 
   const { data: lowStockItems = [] } = useQuery({
     queryKey: ['inventory', 'low-stock'],
@@ -68,8 +71,10 @@ export function Sidebar() {
   return (
     <aside
       className={cn(
-        'fixed left-0 top-0 h-full bg-[#0a0a0b] border-r border-[#1a1a1c] flex flex-col transition-all duration-300 ease-in-out z-40',
-        sidebarOpen ? 'w-64' : 'w-20'
+        'fixed left-0 top-0 h-full bg-[#0a0a0b] border-r border-[#1a1a1c] flex flex-col transition-all duration-300 ease-in-out z-50',
+        isMobile
+          ? cn('w-64 shadow-2xl', sidebarOpen ? 'translate-x-0' : '-translate-x-full')
+          : cn('translate-x-0', sidebarOpen ? 'w-64' : 'w-20')
       )}
     >
       {/* Logo */}
@@ -78,7 +83,7 @@ export function Sidebar() {
           <div className="absolute -inset-1 bg-gradient-to-r from-orange-600 to-pink-600 rounded-full blur opacity-25 group-hover:opacity-40 transition duration-500"></div>
           <div className={cn(
             "relative flex items-center justify-center bg-white rounded-full overflow-hidden transition-all duration-300 shadow-xl",
-            sidebarOpen ? "w-12 h-12" : "w-10 h-10"
+            (sidebarOpen || isMobile) ? "w-12 h-12" : "w-10 h-10"
           )}>
             <img
               src={logo}
@@ -88,7 +93,7 @@ export function Sidebar() {
           </div>
         </div>
 
-        {sidebarOpen && (
+        {(sidebarOpen || isMobile) && (
           <div className="flex flex-col min-w-0">
             <span className="text-lg font-bold tracking-tight text-white truncate">
               Choco Berry
@@ -99,18 +104,31 @@ export function Sidebar() {
           </div>
         )}
 
-        {/* Toggle Button - Repositioned to avoid overlapping content */}
-        <Button
-          variant="ghost"
-          size="icon"
-          className={cn(
-            "absolute right-4 top-1/2 -translate-y-1/2 h-7 w-7 rounded-full bg-[#161618] border border-[#1a1a1c] shadow-xl hover:bg-orange-600 hover:text-white transition-all duration-300 group-hover:scale-110",
-            !sidebarOpen && "hidden group-hover:flex"
-          )}
-          onClick={toggleSidebar}
-        >
-          {sidebarOpen ? <ChevronLeft className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
-        </Button>
+        {/* Toggle / Close Button */}
+        {isMobile ? (
+          sidebarOpen && (
+            <Button
+              variant="ghost"
+              size="icon"
+              className="absolute right-4 top-1/2 -translate-y-1/2 h-8 w-8 rounded-xl bg-[#161618] border border-[#1a1a1c] shadow-xl hover:bg-destructive hover:text-white transition-all duration-300"
+              onClick={() => toggleSidebar()}
+            >
+              <X className="h-4 w-4" />
+            </Button>
+          )
+        ) : (
+          <Button
+            variant="ghost"
+            size="icon"
+            className={cn(
+              "absolute right-4 top-1/2 -translate-y-1/2 h-7 w-7 rounded-full bg-[#161618] border border-[#1a1a1c] shadow-xl hover:bg-orange-600 hover:text-white transition-all duration-300 group-hover:scale-110",
+              !sidebarOpen && "hidden group-hover:flex"
+            )}
+            onClick={toggleSidebar}
+          >
+            {sidebarOpen ? <ChevronLeft className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+          </Button>
+        )}
       </div>
 
       {/* Navigation */}
@@ -149,7 +167,7 @@ export function Sidebar() {
                       )}
                     </div>
 
-                    {sidebarOpen && (
+                    {(sidebarOpen || isMobile) && (
                       <span className={cn(
                         "flex-1 truncate text-sm font-semibold tracking-tight transition-all duration-300 whitespace-nowrap",
                         isActive ? "text-orange-600" : "text-gray-400 group-hover/item:text-white"
@@ -158,7 +176,7 @@ export function Sidebar() {
                       </span>
                     )}
 
-                    {sidebarOpen && (ns as string) === 'inventory' && lowStockItems.length > 0 && (
+                    {(sidebarOpen || isMobile) && (ns as string) === 'inventory' && lowStockItems.length > 0 && (
                       <Badge
                         variant="destructive"
                         className="h-4 min-w-[1rem] justify-center rounded-full px-1 text-[9px] font-bold"
@@ -170,7 +188,7 @@ export function Sidebar() {
                 )}
               </NavLink>
             </TooltipTrigger>
-            {!sidebarOpen && (
+            {(!sidebarOpen && !isMobile) && (
               <TooltipContent side="right" className="bg-[#161618] border-[#1a1a1c] text-white">
                 {t(`nav.${ns === 'daily-report' ? 'dailyReport' : ns}`)}
               </TooltipContent>
@@ -179,7 +197,7 @@ export function Sidebar() {
           </Tooltip>
         ))}
 
-        {sidebarOpen && (
+        {(sidebarOpen || isMobile) && (
           <div className="px-3 pt-6 pb-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground/40">
             System
           </div>
@@ -212,7 +230,7 @@ export function Sidebar() {
                       )}
                     />
                   </div>
-                  {sidebarOpen && (
+                  {(sidebarOpen || isMobile) && (
                     <span className={cn(
                       "flex-1 truncate text-sm font-semibold tracking-tight whitespace-nowrap",
                       isActive ? "text-orange-600" : "text-gray-400 group-hover/item:text-white"
@@ -224,7 +242,7 @@ export function Sidebar() {
               )}
             </NavLink>
           </TooltipTrigger>
-          {!sidebarOpen && (
+          {(!sidebarOpen && !isMobile) && (
             <TooltipContent side="right" className="bg-[#161618] border-[#1a1a1c] text-white">
               {t('nav.business')}
             </TooltipContent>
@@ -234,7 +252,7 @@ export function Sidebar() {
 
       {/* User area */}
       <div className="mt-auto border-t border-[#1a1a1c] p-4 bg-[#0c0c0d]/50 backdrop-blur-sm">
-        <div className={cn('flex items-center gap-3', !sidebarOpen && 'flex-col')}>
+        <div className={cn('flex items-center gap-3', (!sidebarOpen && !isMobile) && 'flex-col')}>
           <div className="relative group/avatar">
             <Avatar className="h-10 w-10 flex-shrink-0 rounded-xl border border-[#1a1a1c] transition-all group-hover/avatar:scale-105">
               <AvatarFallback className="text-sm bg-gradient-to-br from-orange-500 to-rose-600 text-white font-bold">
@@ -244,14 +262,14 @@ export function Sidebar() {
             <div className="absolute -bottom-0.5 -right-0.5 h-3 w-3 bg-green-500 border-2 border-[#0a0a0b] rounded-full" />
           </div>
 
-          {sidebarOpen && (
+          {(sidebarOpen || isMobile) && (
             <div className="flex-1 min-w-0">
               <p className="text-sm font-semibold truncate text-foreground/90">{user?.name}</p>
               <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground/60">{user?.role}</p>
             </div>
           )}
 
-          {sidebarOpen ? (
+          {(sidebarOpen || isMobile) ? (
             <Button
               variant="ghost"
               size="icon"

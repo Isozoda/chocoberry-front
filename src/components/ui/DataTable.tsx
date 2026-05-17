@@ -140,8 +140,8 @@ export function DataTable<T>({
       </div>
 
       {hasPagination && (
-        <div className="flex items-center justify-between text-sm text-muted-foreground">
-          <span>
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
+          <span className="text-center sm:text-left">
             {t('pagination.showing', { from, to, total: effectiveTotal })}
           </span>
           <div className="flex items-center gap-2">

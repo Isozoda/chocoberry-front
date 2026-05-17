@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { useLocation, Link } from 'react-router-dom'
-import { Sun, Moon, Bell, ChevronRight } from 'lucide-react'
+import { Sun, Moon, Bell, ChevronRight, Menu } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useTheme } from '@/hooks/useTheme'
 import { useLanguage } from '@/hooks/useLanguage'
@@ -20,6 +20,7 @@ import { useNavigate } from 'react-router-dom'
 import enFlag from '@/assets/image copy 3.png'
 import ruFlag from '@/assets/image copy 2.png'
 import tjFlag from '@/assets/image copy.png'
+import { useIsMobile } from '@/hooks/useIsMobile'
 
 const routeLabels: Record<string, string> = {
   dashboard: 'nav.dashboard',
@@ -41,9 +42,10 @@ export function Header() {
   const { mode, toggle } = useTheme()
   const { changeLanguage, currentLang } = useLanguage()
   const location = useLocation()
-  const { sidebarOpen } = useUIStore()
+  const { sidebarOpen, toggleSidebar } = useUIStore()
   const { user, logout } = useAuthStore()
   const navigate = useNavigate()
+  const isMobile = useIsMobile()
 
   const { data: lowStock = [] } = useQuery({
     queryKey: ['inventory', 'low-stock'],
@@ -65,11 +67,26 @@ export function Header() {
     <header
       className={cn(
         'fixed top-0 right-0 h-16 bg-card border-b flex items-center px-4 gap-4 z-30 transition-all duration-300',
-        sidebarOpen ? 'left-60' : 'left-16'
+        isMobile ? 'left-0' : sidebarOpen ? 'left-60' : 'left-16'
       )}
     >
+      {/* Mobile Menu Button */}
+      {isMobile && (
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={toggleSidebar}
+          className="h-10 w-10 text-muted-foreground hover:text-white hover:bg-orange-600/10 rounded-xl flex-shrink-0"
+        >
+          <Menu className="h-5 w-5" />
+        </Button>
+      )}
+
       {/* Breadcrumb */}
-      <div className="flex-1 flex items-center gap-1 text-sm text-muted-foreground pl-8">
+      <div className={cn(
+        'flex-1 flex items-center gap-1 text-sm text-muted-foreground',
+        isMobile ? 'pl-2' : 'pl-8'
+      )}>
         {breadcrumbs.map((crumb, i) => (
           <span key={crumb.path} className="flex items-center gap-1">
             {i > 0 && <ChevronRight className="h-3 w-3" />}

@@ -6,7 +6,7 @@ export const toDecimal = (value: string | number | Decimal | undefined | null): 
   }
   try {
     return new Decimal(value.toString())
-  } catch (e) {
+  } catch {
     return new Decimal(0)
   }
 }

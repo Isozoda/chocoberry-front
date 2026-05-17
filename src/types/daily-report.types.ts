@@ -72,7 +72,7 @@ export interface DailyReport {
   // Related records
   suppliers: DailyReportSupplierLine[]
   draws: DailyReportOwnerDrawLine[]
-  lines?: any[]
+  lines?: unknown[]
 }
 
 // Form DTO (user-friendly, transformed on submit)

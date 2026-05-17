@@ -303,21 +303,23 @@ export default function AttendancePage() {
       {activeTab === 'daily' && (
         <div className="space-y-3">
           {/* Date navigator */}
-          <div className="flex items-center gap-3">
-            <Button variant="ghost" size="icon" className="h-8 w-8 border border-[#2a2a2e] hover:bg-[#1a1a1c]" onClick={() => setSelectedDate(addDays(selectedDate, -1))}>
-              <ChevronLeft className="h-4 w-4" />
-            </Button>
-            <input
-              type="date"
-              value={selectedDate}
-              onChange={(e) => setSelectedDate(e.target.value)}
-              style={{ backgroundColor: '#111113', colorScheme: 'dark' }}
-              className="rounded-lg border border-[#2a2a2e] text-sm text-white px-3 py-1.5 outline-none cursor-pointer hover:border-gray-600 transition-colors"
-            />
-            <Button variant="ghost" size="icon" className="h-8 w-8 border border-[#2a2a2e] hover:bg-[#1a1a1c]" onClick={() => setSelectedDate(addDays(selectedDate, 1))}>
-              <ChevronRight className="h-4 w-4" />
-            </Button>
-            <span className="text-sm text-muted-foreground">{formatDisplayDate(selectedDate)}</span>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+            <div className="flex items-center gap-2">
+              <Button variant="ghost" size="icon" className="h-8 w-8 border border-[#2a2a2e] hover:bg-[#1a1a1c]" onClick={() => setSelectedDate(addDays(selectedDate, -1))}>
+                <ChevronLeft className="h-4 w-4" />
+              </Button>
+              <input
+                type="date"
+                value={selectedDate}
+                onChange={(e) => setSelectedDate(e.target.value)}
+                style={{ backgroundColor: '#111113', colorScheme: 'dark' }}
+                className="rounded-lg border border-[#2a2a2e] text-sm text-white px-3 py-1.5 outline-none cursor-pointer hover:border-gray-600 transition-colors"
+              />
+              <Button variant="ghost" size="icon" className="h-8 w-8 border border-[#2a2a2e] hover:bg-[#1a1a1c]" onClick={() => setSelectedDate(addDays(selectedDate, 1))}>
+                <ChevronRight className="h-4 w-4" />
+              </Button>
+            </div>
+            <span className="text-sm text-muted-foreground font-medium pl-1 sm:pl-0">{formatDisplayDate(selectedDate)}</span>
           </div>
 
           {/* Daily table */}
@@ -452,21 +454,23 @@ export default function AttendancePage() {
       {activeTab === 'weekly' && (
         <div className="space-y-3">
           {/* Week navigator */}
-          <div className="flex items-center gap-3">
-            <Button variant="ghost" size="icon" className="h-8 w-8 border border-[#2a2a2e] hover:bg-[#1a1a1c]" onClick={() => setWeekStart(addDays(weekStart, -7))}>
-              <ChevronLeft className="h-4 w-4" />
-            </Button>
-            <input
-              type="date"
-              value={weekStart}
-              onChange={(e) => setWeekStart(getMondayOfWeek(e.target.value))}
-              style={{ backgroundColor: '#111113', colorScheme: 'dark' }}
-              className="rounded-lg border border-[#2a2a2e] text-sm text-white px-3 py-1.5 outline-none cursor-pointer hover:border-gray-600 transition-colors"
-            />
-            <Button variant="ghost" size="icon" className="h-8 w-8 border border-[#2a2a2e] hover:bg-[#1a1a1c]" onClick={() => setWeekStart(addDays(weekStart, 7))}>
-              <ChevronRight className="h-4 w-4" />
-            </Button>
-            <span className="text-sm text-muted-foreground">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+            <div className="flex items-center gap-2">
+              <Button variant="ghost" size="icon" className="h-8 w-8 border border-[#2a2a2e] hover:bg-[#1a1a1c]" onClick={() => setWeekStart(addDays(weekStart, -7))}>
+                <ChevronLeft className="h-4 w-4" />
+              </Button>
+              <input
+                type="date"
+                value={weekStart}
+                onChange={(e) => setWeekStart(getMondayOfWeek(e.target.value))}
+                style={{ backgroundColor: '#111113', colorScheme: 'dark' }}
+                className="rounded-lg border border-[#2a2a2e] text-sm text-white px-3 py-1.5 outline-none cursor-pointer hover:border-gray-600 transition-colors"
+              />
+              <Button variant="ghost" size="icon" className="h-8 w-8 border border-[#2a2a2e] hover:bg-[#1a1a1c]" onClick={() => setWeekStart(addDays(weekStart, 7))}>
+                <ChevronRight className="h-4 w-4" />
+              </Button>
+            </div>
+            <span className="text-sm text-muted-foreground font-medium pl-1 sm:pl-0">
               {formatDisplayDate(weekStart)} — {weekly ? formatDisplayDate(weekly.weekEnd) : ''}
             </span>
           </div>
@@ -474,22 +478,22 @@ export default function AttendancePage() {
           {/* Weekly grid */}
           <div className="rounded-xl border border-[#1a1a1c] bg-[#0c0c0d] overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full text-sm min-w-[900px]">
+              <table className="w-full text-sm min-w-[1250px]">
                 <thead>
                   <tr className="border-b border-[#1a1a1c] bg-[#0a0a0b]">
-                    <th className="sticky left-0 z-10 bg-[#0a0a0b] text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider min-w-[160px]">{t('employee')}</th>
+                    <th className="sticky left-0 z-20 bg-[#0a0a0b] border-r border-[#1a1a1c] text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider min-w-[180px]">{t('employee')}</th>
                     {weekly?.days.map((day) => {
                       const isToday = day === todayStr()
                       const dow = new Date(day).getDay()
                       return (
-                        <th key={day} className={cn('text-center px-2 py-3 text-xs font-semibold uppercase tracking-wider min-w-[72px]', isToday ? 'text-orange-400' : 'text-gray-500')}>
+                        <th key={day} className={cn('text-center px-2 py-3 text-xs font-semibold uppercase tracking-wider min-w-[125px]', isToday ? 'text-orange-400' : 'text-gray-500')}>
                           <div>{t(DAY_KEYS[dow])}</div>
                           <div className={cn('text-[10px] font-normal mt-0.5', isToday ? 'text-orange-400/70' : 'text-gray-600')}>{day.slice(5)}</div>
                         </th>
                       )
                     })}
-                    <th className="text-center px-3 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">{t('weeklyWorkedDays')}</th>
-                    <th className="text-right px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">{t('weeklySalary')}</th>
+                    <th className="text-center px-3 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider min-w-[100px]">{t('weeklyWorkedDays')}</th>
+                    <th className="text-right px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider min-w-[120px]">{t('weeklySalary')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -509,34 +513,36 @@ export default function AttendancePage() {
                     </tr>
                   ) : (
                     filteredWeekly.map((emp) => (
-                      <tr key={emp.employeeId} className="border-b border-[#1a1a1c] hover:bg-[#111113] transition-colors">
-                        <td className="sticky left-0 z-10 bg-inherit px-4 py-2">
+                      <tr key={emp.employeeId} className="border-b border-[#1a1a1c] hover:bg-[#111113] transition-colors group/row">
+                        <td className="sticky left-0 z-10 bg-[#0c0c0d] group-hover/row:bg-[#111113] border-r border-[#1a1a1c] transition-colors px-4 py-2">
                           <div className="flex items-center gap-2">
-                            <div className="h-6 w-6 rounded-md bg-gradient-to-br from-orange-500/20 to-rose-500/20 flex items-center justify-center text-xs font-bold text-orange-400">
+                            <div className="h-7 w-7 rounded-lg bg-gradient-to-br from-orange-500/20 to-rose-500/20 flex items-center justify-center text-xs font-bold text-orange-400 flex-shrink-0">
                               {emp.name.charAt(0).toUpperCase()}
                             </div>
-                            <div>
-                              <p className="font-medium text-white text-xs">{emp.name}</p>
-                              <p className="text-[10px] text-gray-600">{emp.role}</p>
+                            <div className="min-w-0">
+                              <p className="font-semibold text-white text-xs truncate max-w-[110px]">{emp.name}</p>
+                              <p className="text-[10px] text-gray-500 truncate max-w-[110px]">{emp.role}</p>
                             </div>
                           </div>
                         </td>
                         {weekly?.days.map((day) => {
                           const rec = emp.days[day]
                           return (
-                            <td key={day} className="px-2 py-2 text-center">
-                              <StatusSelect
-                                value={rec?.status ?? null}
-                                onChange={(s) => handleStatusChange(emp.employeeId, s, day, rec)}
-                              />
+                            <td key={day} className="px-2 py-2 text-center align-middle">
+                              <div className="flex justify-center items-center w-full min-h-[36px]">
+                                <StatusSelect
+                                  value={rec?.status ?? null}
+                                  onChange={(s) => handleStatusChange(emp.employeeId, s, day, rec)}
+                                />
+                              </div>
                             </td>
                           )
                         })}
-                        <td className="text-center px-3 py-2">
+                        <td className="text-center px-3 py-2 align-middle">
                           <span className="text-sm font-semibold text-white">{emp.workedDays}</span>
                         </td>
-                        <td className="text-right px-4 py-2">
-                          <span className="text-sm font-mono text-emerald-400">{formatMoney(emp.weeklySalary)} см</span>
+                        <td className="text-right px-4 py-2 align-middle">
+                          <span className="text-sm font-mono text-emerald-400 whitespace-nowrap">{formatMoney(emp.weeklySalary)} см</span>
                         </td>
                       </tr>
                     ))
@@ -552,38 +558,40 @@ export default function AttendancePage() {
       {activeTab === 'monthly' && (
         <div className="space-y-3">
           {/* Month navigator */}
-          <div className="flex items-center gap-3">
-            <Button
-              variant="ghost" size="icon"
-              className="h-8 w-8 border border-[#2a2a2e] hover:bg-[#1a1a1c]"
-              onClick={() => {
-                const d = new Date(selectedMonth + '-01')
-                d.setMonth(d.getMonth() - 1)
-                setSelectedMonth(d.toISOString().slice(0, 7))
-              }}
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </Button>
-            <input
-              type="month"
-              value={selectedMonth}
-              onChange={(e) => setSelectedMonth(e.target.value)}
-              style={{ backgroundColor: '#111113', colorScheme: 'dark' }}
-              className="rounded-lg border border-[#2a2a2e] text-sm text-white px-3 py-1.5 outline-none cursor-pointer hover:border-gray-600 transition-colors"
-            />
-            <Button
-              variant="ghost" size="icon"
-              className="h-8 w-8 border border-[#2a2a2e] hover:bg-[#1a1a1c]"
-              onClick={() => {
-                const d = new Date(selectedMonth + '-01')
-                d.setMonth(d.getMonth() + 1)
-                setSelectedMonth(d.toISOString().slice(0, 7))
-              }}
-            >
-              <ChevronRight className="h-4 w-4" />
-            </Button>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+            <div className="flex items-center gap-2">
+              <Button
+                variant="ghost" size="icon"
+                className="h-8 w-8 border border-[#2a2a2e] hover:bg-[#1a1a1c]"
+                onClick={() => {
+                  const d = new Date(selectedMonth + '-01')
+                  d.setMonth(d.getMonth() - 1)
+                  setSelectedMonth(d.toISOString().slice(0, 7))
+                }}
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </Button>
+              <input
+                type="month"
+                value={selectedMonth}
+                onChange={(e) => setSelectedMonth(e.target.value)}
+                style={{ backgroundColor: '#111113', colorScheme: 'dark' }}
+                className="rounded-lg border border-[#2a2a2e] text-sm text-white px-3 py-1.5 outline-none cursor-pointer hover:border-gray-600 transition-colors"
+              />
+              <Button
+                variant="ghost" size="icon"
+                className="h-8 w-8 border border-[#2a2a2e] hover:bg-[#1a1a1c]"
+                onClick={() => {
+                  const d = new Date(selectedMonth + '-01')
+                  d.setMonth(d.getMonth() + 1)
+                  setSelectedMonth(d.toISOString().slice(0, 7))
+                }}
+              >
+                <ChevronRight className="h-4 w-4" />
+              </Button>
+            </div>
             {monthly && (
-              <span className="text-xs text-gray-500">
+              <span className="text-xs text-gray-500 font-medium pl-1 sm:pl-0">
                 {monthly.workingDaysInMonth} {t('workingDays')}
               </span>
             )}
@@ -595,7 +603,7 @@ export default function AttendancePage() {
               <table className="w-full text-sm min-w-[1000px]">
                 <thead>
                   <tr className="border-b border-[#1a1a1c] bg-[#0a0a0b]">
-                    <th className="sticky left-0 z-10 bg-[#0a0a0b] text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">{t('employee')}</th>
+                    <th className="sticky left-0 z-20 bg-[#0a0a0b] border-r border-[#1a1a1c] text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider min-w-[180px]">{t('employee')}</th>
                     <th className="text-right px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">{t('monthlySalary')}</th>
                     <th className="text-right px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">{t('dailyRate')}</th>
                     <th className="text-center px-3 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wider">{t('workedDays')}</th>
@@ -623,20 +631,20 @@ export default function AttendancePage() {
                     </tr>
                   ) : (
                     filteredMonthly.map((emp) => (
-                      <tr key={emp.employeeId} className="border-b border-[#1a1a1c] hover:bg-[#111113] transition-colors">
-                        <td className="sticky left-0 z-10 bg-inherit px-4 py-3">
+                      <tr key={emp.employeeId} className="border-b border-[#1a1a1c] hover:bg-[#111113] transition-colors group/row">
+                        <td className="sticky left-0 z-10 bg-[#0c0c0d] group-hover/row:bg-[#111113] border-r border-[#1a1a1c] transition-colors px-4 py-3">
                           <div className="flex items-center gap-2">
-                            <div className="h-7 w-7 rounded-lg bg-gradient-to-br from-orange-500/20 to-rose-500/20 flex items-center justify-center text-xs font-bold text-orange-400">
+                            <div className="h-7 w-7 rounded-lg bg-gradient-to-br from-orange-500/20 to-rose-500/20 flex items-center justify-center text-xs font-bold text-orange-400 flex-shrink-0">
                               {emp.name.charAt(0).toUpperCase()}
                             </div>
-                            <div>
-                              <p className="font-medium text-white">{emp.name}</p>
-                              <p className="text-xs text-gray-600">{emp.role}</p>
+                            <div className="min-w-0">
+                              <p className="font-semibold text-white truncate max-w-[110px]">{emp.name}</p>
+                              <p className="text-xs text-gray-500 truncate max-w-[110px]">{emp.role}</p>
                             </div>
                           </div>
                         </td>
-                        <td className="text-right px-4 py-3 font-mono text-gray-300 text-xs">{formatMoney(emp.monthlySalary)} см</td>
-                        <td className="text-right px-4 py-3 font-mono text-gray-500 text-xs">{formatMoney(emp.dailyRate)} см</td>
+                        <td className="text-right px-4 py-3 font-mono text-gray-300 text-xs whitespace-nowrap">{formatMoney(emp.monthlySalary)} см</td>
+                        <td className="text-right px-4 py-3 font-mono text-gray-500 text-xs whitespace-nowrap">{formatMoney(emp.dailyRate)} см</td>
                         <td className="text-center px-3 py-3">
                           <span className="text-sm font-semibold text-white">{emp.workedDays}</span>
                         </td>
@@ -651,17 +659,17 @@ export default function AttendancePage() {
                           </span>
                         </td>
                         <td className="text-right px-3 py-3">
-                          <span className="text-sm font-mono text-emerald-400">
+                          <span className="text-sm font-mono text-emerald-400 whitespace-nowrap">
                             {parseFloat(emp.totalBonus) > 0 ? `+${formatMoney(emp.totalBonus)}` : '—'}
                           </span>
                         </td>
                         <td className="text-right px-3 py-3">
-                          <span className="text-sm font-mono text-red-400">
+                          <span className="text-sm font-mono text-red-400 whitespace-nowrap">
                             {parseFloat(emp.totalPenalty) > 0 ? `-${formatMoney(emp.totalPenalty)}` : '—'}
                           </span>
                         </td>
                         <td className="text-right px-4 py-3">
-                          <span className="text-sm font-bold font-mono text-orange-400">
+                          <span className="text-sm font-bold font-mono text-orange-400 whitespace-nowrap">
                             {formatMoney(emp.finalSalary)} см
                           </span>
                         </td>
@@ -671,15 +679,15 @@ export default function AttendancePage() {
                   {/* Totals row */}
                   {monthly && filteredMonthly.length > 0 && (
                     <tr className="bg-[#0a0a0b] border-t-2 border-[#2a2a2e]">
-                      <td className="sticky left-0 z-10 bg-[#0a0a0b] px-4 py-3 text-xs font-bold text-gray-400 uppercase">Ҷамъ</td>
+                      <td className="sticky left-0 z-10 bg-[#0a0a0b] border-r border-[#1a1a1c] px-4 py-3 text-xs font-bold text-gray-400 uppercase">Ҷамъ</td>
                       <td colSpan={6} />
-                      <td className="text-right px-3 py-3 font-mono text-sm font-bold text-emerald-400">
+                      <td className="text-right px-3 py-3 font-mono text-sm font-bold text-emerald-400 whitespace-nowrap">
                         +{formatMoney(monthly.totalBonuses)} см
                       </td>
-                      <td className="text-right px-3 py-3 font-mono text-sm font-bold text-red-400">
+                      <td className="text-right px-3 py-3 font-mono text-sm font-bold text-red-400 whitespace-nowrap">
                         -{formatMoney(monthly.totalPenalties)} см
                       </td>
-                      <td className="text-right px-4 py-3 font-mono text-sm font-bold text-orange-500">
+                      <td className="text-right px-4 py-3 font-mono text-sm font-bold text-orange-500 whitespace-nowrap">
                         {formatMoney(monthly.totalPayroll)} см
                       </td>
                     </tr>
